@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars and fill it in. Never commit .dev.vars.
+# Make a secret with: node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+BETTER_AUTH_SECRET=replace-me-with-a-random-value
+
+# The Neon connection string of your practice branch (step-05-dev), with connection pooling off.
+DATABASE_URL="postgresql://user:password@your-branch.neon.tech/neondb?sslmode=verify-full"
+
+# The connection string of your live branch (step-05). Only the scripts use it, and only with --live.
+LIVE_DATABASE_URL="postgresql://user:password@your-branch.neon.tech/neondb?sslmode=verify-full"
