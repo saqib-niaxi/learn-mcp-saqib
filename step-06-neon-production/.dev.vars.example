@@ -1,0 +1,16 @@
+# Copy this file to .dev.vars and fill it in. Never commit .dev.vars.
+# Make a secret with: node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+BETTER_AUTH_SECRET=replace-me-with-a-random-value
+
+# The Neon connection string of your practice branch (step-06-dev), with connection pooling off.
+DATABASE_URL="postgresql://user:password@your-branch.neon.tech/neondb?sslmode=verify-full"
+
+# The practice branch again, signed in as the limited connector role. Written by: npm run db:connector-password
+CONNECTOR_DATABASE_URL="postgresql://connector:password@your-branch.neon.tech/neondb?sslmode=verify-full"
+
+# The connection string of your live branch (step-06). Only the scripts use it, and only with --live.
+LIVE_DATABASE_URL="postgresql://user:password@your-branch.neon.tech/neondb?sslmode=verify-full"
+
+# The live branch as the connector role. Only npm run hyperdrive:create reads it.
+# Written by: npm run db:connector-password -- --live
+LIVE_CONNECTOR_DATABASE_URL="postgresql://connector:password@your-branch.neon.tech/neondb?sslmode=verify-full"
